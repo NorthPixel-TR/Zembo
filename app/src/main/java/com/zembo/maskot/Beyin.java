@@ -1,0 +1,78 @@
+package com.zembo.maskot;
+import android.content.*; import android.content.pm.*; import android.os.*; import org.json.*; import java.io.*; import java.net.*; import java.nio.charset.StandardCharsets; import java.util.*; import java.util.regex.*;
+/** Zembo ne diyecek? Saat, tarih, fıkra, unutma ve uygulama açma telefonda çözülür; geri kalanı sunucudaki yapay zekâya sorulur. */
+final class Beyin {
+  static final Locale TR=new Locale("tr","TR"); static final TimeZone TZ=TimeZone.getTimeZone("Europe/Istanbul"); static final Random Z=new Random();
+  /** is: null (yalnızca söz), "saat", "uyku", "ac:<paket>", "gul", "gizle" */
+  static final class Cevap { final String soz,is; Cevap(String s,String i){ soz=s; is=i; } }
+  interface Son { void gel(Cevap c); }
+  static final String[] FIKRA={
+    "Bulut okula neden geç kalmış? Hava durumuna bakmış, kendini görüp dalmış!",
+    "Matematik kitabı neden üzgünmüş? Çünkü bir sürü problemi varmış!",
+    "Öğretmen sormuş: En hızlı hayvan hangisi? Ali demiş ki: Bizim salyangoz! Dün aradım, çoktan gitmişti.",
+    "İki domates yolda yürüyormuş. Biri ezilmiş. Öbürü demiş ki: Hadi ketçap, yetiş bana!",
+    "Balıklar neden bilgisayar kullanamaz? Çünkü internete yakalanmaktan korkarlar!",
+    "Hangi kuş konuşmayı hiç bırakmaz? Laf ebesi papağan! Benim gibi yani.",
+    "Dişçi sormuş: Dişini fırçalıyor musun? Çocuk demiş ki: Evet, geçen bayram da fırçaladım!",
+    "Zembo kanepeye neden iki kişilik oturur? Biri kendisi, biri patlamış mısırı!",
+    "Kardan adam sabah ne yer? Buz gibi süt ve kar gevreği!",
+    "Temel uyurken gözlük takmış. Neden diye sormuşlar. Rüyaları bulanık görüyordum demiş!",
+    "Kalem silgiye ne demiş? Sen de hep benim hatalarımı arıyorsun!",
+    "Hayalet asansöre neden binmez? Zaten ruhu yükseliyor!",
+    "Bir gün sıfır, sekizi görmüş: Kemerin çok yakışmış demiş!",
+    "Televizyon neden hasta olmuş? Kanaldan kanala gezip üşütmüş!",
+    "Robotun en sevdiği yemek ne? Çipli patates!",
+    "Muz doktora neden gitmiş? Kendini hiç iyi soyulmuş hissetmiyormuş!",
+    "Bulutlar para biriktirir mi? Biriktirir ama hep yağmur gibi harcarlar!",
+    "Tavşan markete girmiş, havuç var mı demiş. Kasiyer: Yok. Tavşan: O zaman ben ne arıyorum burada?",
+    "Saat neden sınıftan atılmış? Çok tik tak yapmış!",
+    "Köpekbalığı okulda hangi dersi sever? Yüz-me!" };
+  private static int sonF=-1;
+  static String fikra(){ int i; do i=Z.nextInt(FIKRA.length); while(i==sonF); sonF=i; return FIKRA[i]; }
+
+  private static final String[] BIR={"","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"},ON={"","on","yirmi","otuz","kırk","elli"};
+  static String sayi(int n){ if(n==0) return "sıfır"; return (ON[n/10]+" "+BIR[n%10]).trim(); }
+  static Calendar an(){ return Calendar.getInstance(TZ); }
+  static String saat(){ Calendar c=an(); return String.format(Locale.ROOT,"%02d:%02d",c.get(Calendar.HOUR_OF_DAY),c.get(Calendar.MINUTE)); }
+  static String saatSoz(){ Calendar c=an(); int d=c.get(Calendar.MINUTE); return "Saat "+sayi(c.get(Calendar.HOUR_OF_DAY))+(d==0?"!":(d<10?" sıfır ":" ")+sayi(d)+"!"); }
+  static String selam(){ int h=an().get(Calendar.HOUR_OF_DAY); return h>=5&&h<11?"Günaydın":h>=18&&h<22?"İyi akşamlar":h>=22||h<5?"Bu saatte mi uyandık":"Selam"; }
+
+  private static boolean var(String t,String r){ return Pattern.compile(r).matcher(t).find(); }
+  /** Telefonda yanıtlanabiliyorsa yanıt, yoksa null */
+  static Cevap yerel(Context c,String ham){
+    String t=" "+ham.toLowerCase(TR).replaceAll("[?!.,’']"," ").replaceAll("\\s+"," ").trim()+" "; int uz=t.trim().split(" ").length;
+    if(uz<=6&&var(t," (saat|sat) (kaç|kac|ne)| saati (söyle|göster|soyle|goster)| kaç saat| saat $")&&!var(t,"kaç saat (sür|uyu|var|kal)")) return new Cevap(saatSoz(),"saat");
+    if(uz<=6&&var(t," (bugün|bugun) (günlerden|gunlerden|ayın|ayin|hangi|ne günü)| (hangi gün|günlerden ne|tarih ne|ayın kaçı|ayin kaci) ")){ java.text.SimpleDateFormat f=new java.text.SimpleDateFormat("d MMMM EEEE",TR); f.setTimeZone(TZ); return new Cevap("Bugün "+f.format(new Date())+"!",null); }
+    if(uz<=6&&var(t," (fıkra|fikra|espri|şaka yap|saka yap|güldür|guldur)")&&!var(t,"sen(in)? |anlatayım|anlatim")) return new Cevap(fikra(),"gul");
+    if(uz<=5&&var(t," (her ?şeyi|hepsini|beni|bildiklerini) unut | (hafızanı|hafizani|belleğini|bellegini|defterini) sil ")){ Ayar.hepsiniUnut(); return new Cevap("Puf! Defterimi sildim, hepsini unuttum. Yeniden tanışalım mı?",null); }
+    if(uz<=5&&var(t," claude.{0,3} (mektup|yaz|mesaj)")) return new Cevap("Tamam! Mektubunu yaz, ben Claude'a götüreyim.","mektup");
+    if(uz<=5&&var(t," (uyku vakti|hadi uyu|git uyu|uyu artık|uyu artik|iyi geceler|yat uyu)|^ (uyu|yat) ")) return new Cevap("İyi geceler"+adli()+"! Tatlı rüyalar.","uyku");
+    if(uz<=3&&var(t," (gizlen|saklan|kaybol|git başka)")) return new Cevap("Tamam, saklanıyorum. Bildirimden çağırırsın!","gizle");
+    Matcher m=Pattern.compile("^ (.{2,30}?)(?: (?:yi|yı|yu|yü|i|ı|u|ü|ı))? (?:aç|ac|açar mısın|acar misin|açsana|acsana) $").matcher(t);
+    if(m.find()){ String[] u=uygulama(c,m.group(1)); if(u!=null) return new Cevap("Tamamdır, "+u[1]+" açılıyor!","ac:"+u[0]); }
+    return null; }
+  /** Zembo'nun uydurduğu takma adlardan biri; üçte birinde kendi adı */
+  static String lakap(){ String[] l=BuildConfig.LAKAP.split(","); return BuildConfig.LAKAP.isEmpty()||Z.nextInt(3)==0?adli():" "+l[Z.nextInt(l.length)].trim(); }
+  static String adli(){ return Ayar.ad().isEmpty()?"":" "+Ayar.ad(); }
+  private static String sade(String s){ return s.toLowerCase(TR).replace('ı','i').replace('ş','s').replace('ç','c').replace('ğ','g').replace('ü','u').replace('ö','o').replaceAll("[^a-z0-9]",""); }
+  static String[] uygulama(Context c,String ad){ String a=sade(ad); if(a.length()<2) return null; PackageManager pm=c.getPackageManager(); String[] e=null;
+    for(ResolveInfo r:pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),0)){ String l=r.loadLabel(pm).toString(),s=sade(l); if(s.isEmpty()) continue;
+      if(s.equals(a)) return new String[]{r.activityInfo.packageName,l}; if(a.length()>=4&&(s.startsWith(a)||(a.startsWith(s)&&s.length()>=4&&a.length()-s.length()<=3))) e=new String[]{r.activityInfo.packageName,l}; }
+    return e; }
+
+  /** Yanıtı arka planda alır, ana iş parçacığında verir. Çocuğun yazdığı ve defterdeki notlar sunucuya gider; kaydedilmez. */
+  static void sor(Context c,String t,Son son){ Cevap y=yerel(c,t); if(y!=null){ Ayar.ekle("u",t); Ayar.ekle("z",y.soz); son.gel(y); return; }
+    List<String[]> g=Ayar.sohbet(); Ayar.ekle("u",t); final String ad=Ayar.ad(); final List<String> d=Ayar.defter();
+    new Thread(()->{ String soz; boolean kayit=true;
+      try{ JSONArray h=new JSONArray(); for(String[] x:g.subList(Math.max(0,g.size()-10),g.size())) if(!x[0].equals("m")&&!x[0].equals("c")) h.put(new JSONObject().put("role",x[0].equals("u")?"user":"assistant").put("content",x[1])); h.put(new JSONObject().put("role","user").put("content",t));
+        JSONObject b=new JSONObject().put("ad",ad).put("lakap",BuildConfig.LAKAP).put("bellek",new JSONArray(d)).put("h",h);
+        HttpURLConnection k=(HttpURLConnection)new URL(BuildConfig.BEYIN).openConnection(); k.setConnectTimeout(9000); k.setReadTimeout(30000); k.setRequestMethod("POST"); k.setDoOutput(true); k.setRequestProperty("content-type","application/json"); try(OutputStream o=k.getOutputStream()){ o.write(b.toString().getBytes(StandardCharsets.UTF_8)); }
+        int s=k.getResponseCode(); if(s==429){ soz="Bugün çok konuştuk, çenem yoruldu! Yarın yine sohbet ederiz. Ama fıkra ve saat hâlâ bende."; kayit=false; }
+        else if(s!=200) throw new IOException("http "+s);
+        else { ByteArrayOutputStream o=new ByteArrayOutputStream(); try(InputStream i=k.getInputStream()){ byte[] q=new byte[4096]; int n; while((n=i.read(q))>0) o.write(q,0,n); } soz=new JSONObject(new String(o.toByteArray(),StandardCharsets.UTF_8)).getString("y"); }
+      }catch(UnknownHostException|ConnectException e){ soz="İnternet yok galiba, aklım bulutlarda kaldı! Saat ve fıkra sorabilirsin."; kayit=false; }
+      catch(Exception e){ soz="Kafam biraz dumanlandı. Bir daha söyler misin?"; kayit=false; }
+      Matcher m=Pattern.compile("\\[\\s*HATIRLA\\s*:?\\s*([^\\]]+)\\]").matcher(soz); while(m.find()) Ayar.hatirla(m.group(1)); soz=m.replaceAll("").trim(); if(soz.isEmpty()) soz="Bunu defterime yazdım!";
+      final String S=soz; final boolean K=kayit; new Handler(Looper.getMainLooper()).post(()->{ if(K) Ayar.ekle("z",S); son.gel(new Cevap(S,null)); });
+    }).start(); }
+}

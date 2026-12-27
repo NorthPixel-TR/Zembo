@@ -1,0 +1,23 @@
+plugins{ id 'com.android.application' }
+// gizli.properties (depoda yok): BEYIN=<sunucu adresi>, ANAHTAR=<imza dosyası>, SIFRE=<imza şifresi>, AD ve LAKAP=<kime özel>
+def g=new Properties(); def gf=rootProject.file('gizli.properties'); if(gf.exists()) gf.withReader('UTF-8'){ g.load(it) }
+android{
+  namespace 'com.zembo.maskot'
+  compileSdk 34
+  defaultConfig{ applicationId 'com.zembo.maskot'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0'
+    buildConfigField 'String','BEYIN','"'+(g.BEYIN?:'')+'"'
+    buildConfigField 'String','AD','"'+(g.AD?:'')+'"'
+    buildConfigField 'String','LAKAP','"'+(g.LAKAP?:'')+'"'
+    manifestPlaceholders=[duz:project.hasProperty('yerel')?'true':'false']
+    if(project.hasProperty('yerel')) buildConfigField 'String','BEYIN','"http://10.0.2.2:8791/z"'
+    resourceConfigurations += ['tr','en'] }
+  buildFeatures{ buildConfig true }
+  splits{ abi{ enable project.hasProperty('x86'); reset(); include 'x86_64'; universalApk false } }
+  if(!project.hasProperty('x86')) defaultConfig.ndk.abiFilters 'arm64-v8a','armeabi-v7a'
+  signingConfigs{ zembo{ if(g.ANAHTAR){ storeFile file(g.ANAHTAR); storePassword g.SIFRE; keyAlias 'zembo'; keyPassword g.SIFRE } } }
+  buildTypes{ release{ minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'kurallar.pro'; signingConfig signingConfigs.zembo } }
+  compileOptions{ sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+  androidResources{ noCompress 'wav' }
+  lint{ checkReleaseBuilds false; abortOnError false }
+}
+dependencies{ implementation 'com.google.mlkit:text-recognition:16.0.1' }

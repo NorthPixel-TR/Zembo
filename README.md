@@ -1,1 +1,19 @@
 # Zembo
+
+Android ekranında gezen, konuşan piksel maskot.
+
+- Bütün uygulamaların üstünde gezer, sürüklenir, dokununca yazarak ya da konuşarak sohbet eder.
+- "Saat kaç" deyince saati avuçlarının üstünde gösterir.
+- Video açılınca kanepe ve patlamış mısır, oyun açılınca televizyon ve konsol gelir.
+- "Uyku vakti"nde yatağına girer, telefon açılınca uyanır.
+- Sevdiğin şeyleri telefondaki not defterine yazar.
+
+Resimler `cizim/kareler.py`, sesler `cizim/sesler.py` ile üretildi.
+
+## Derleme
+
+`gizli.properties` dosyası (depoya konmaz): `BEYIN` sohbet sunucusunun adresi, `ANAHTAR` imza dosyası, `SIFRE` imza şifresi, `AD` ve `LAKAP` kime özel olduğu. Sonra `gradle assembleRelease`.
+
+## Gizlilik
+
+Ekrana yalnızca oyun açıkken bakar; görüntü telefonda okunur (ML Kit), kaydedilmez, gönderilmez. Sohbet yanıtları için yazılanlar ve not defteri sohbet sunucusuna gider, orada saklanmaz.
