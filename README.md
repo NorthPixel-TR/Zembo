@@ -2,6 +2,8 @@
 
 Android ekranında gezen, konuşan piksel maskot.
 
+**[Zembo.apk indir](https://github.com/NorthPixel-TR/Zembo/raw/main/Zembo.apk)** (Android 8 ve üstü)
+
 - Bütün uygulamaların üstünde gezer, sürüklenir, dokununca yazarak ya da konuşarak sohbet eder.
 - "Saat kaç" deyince saati avuçlarının üstünde gösterir.
 - Video açılınca kanepe ve patlamış mısır, oyun açılınca televizyon ve konsol gelir.

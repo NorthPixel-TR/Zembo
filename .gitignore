@@ -5,3 +5,4 @@ gizli.properties
 *.jks
 *.keystore
 *.apk
+!/Zembo.apk
