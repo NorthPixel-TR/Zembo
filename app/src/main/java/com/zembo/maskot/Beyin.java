@@ -48,7 +48,8 @@ final class Beyin {
     if(uz<=5&&var(t," claude.{0,3} (mektup|yaz|mesaj)")) return new Cevap("Tamam! Mektubunu yaz, ben Claude'a götüreyim.","mektup");
     if(uz<=5&&var(t," (uyku vakti|hadi uyu|git uyu|uyu artık|uyu artik|iyi geceler|yat uyu)|^ (uyu|yat) ")) return new Cevap("İyi geceler"+adli()+"! Tatlı rüyalar.","uyku");
     if(uz<=3&&var(t," (gizlen|saklan|kaybol|git başka)")) return new Cevap("Tamam, saklanıyorum. Bildirimden çağırırsın!","gizle");
-    Matcher m=Pattern.compile("^ (.{2,30}?)(?: (?:yi|yı|yu|yü|i|ı|u|ü|ı))? (?:aç|ac|açar mısın|acar misin|açsana|acsana) $").matcher(t);
+    if(uz<=6&&var(t," shorts?.{0,14} (aç|ac|izle|gir|bak|açar|açsana|acsana|izleyelim|izlesek|izleyek|bakalım|girelim) ")) return new Cevap("Shorts açılıyor! Mısırımı kapıp geliyorum.","ac:shorts");
+    Matcher m=Pattern.compile("^ (.{2,30}?)(?: (?:yi|yı|yu|yü|i|ı|u|ü|ı))? (?:aç|ac|açar mısın|acar misin|açsana|acsana)(?: (?:da |ve )?(?:video |film |oyun |müzik |muzik |şarkı )?(?:izle|oyna|dinle)(?:yelim|yalım|yek|yak|sek|sak)?)? $").matcher(t);
     if(m.find()){ String[] u=uygulama(c,m.group(1)); if(u!=null) return new Cevap("Tamamdır, "+u[1]+" açılıyor!","ac:"+u[0]); }
     return null; }
   /** Zembo'nun uydurduğu takma adlardan biri; üçte birinde kendi adı */
