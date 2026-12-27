@@ -18,4 +18,4 @@ Resimler `cizim/kareler.py`, sesler `cizim/sesler.py` ile üretildi.
 
 ## Gizlilik
 
-Ekrana yalnızca oyun açıkken bakar; görüntü telefonda okunur (ML Kit), kaydedilmez, gönderilmez. Sohbet yanıtları için yazılanlar ve not defteri sohbet sunucusuna gider, orada saklanmaz. "Claude'a mektup" ile yazılanlar ise yanıtlanana kadar, en çok 30 gün, sunucudaki kutuda bekler.
+Ekrana yalnızca oyun açıkken bakar; görüntü telefonda okunur (ML Kit), kaydedilmez, gönderilmez. Sohbet yanıtları için yazılanlar ve not defteri sohbet sunucusuna gider, orada saklanmaz. Claude sohbetine yazılanlar ise sunucuda en çok 30 gün durur; yanıtları yapay zekâ Claude yazar, Zembo'yu yapan kişi de okuyabilir.
