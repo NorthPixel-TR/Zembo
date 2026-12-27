@@ -107,6 +107,8 @@ public class Zembo extends Service {
   // ---- isteklere göre gösteriler ----
   void saat(){ if(v==null) ac(); if(v==null) return; String s=Beyin.saat(); boolean esya=!kip.equals("serbest"); Runnable g=()->{ dur(); ciz("saat"); v.saat=s; v.invalidate(); dongu(); Ses.cal("ding",.5f); soyle(Beyin.saatSoz(),true); don=()->{ don=null; if(esya) bulutla(()->oynat(taban())); else oynat(taban()); planla(); }; h.postDelayed(don,6500); }; if(esya) bulutla(g); else g.run(); }
   private void bulutla(Runnable r){ if(v==null){ return; } bulut(lp.x+lp.width/2,lp.y+lp.height/2,Math.max(lp.width,lp.height*112/90),r); }
+  /** Vakti gelen hatırlatma: ekran açıksa balonla ve sesle söyler (bildirim ayrıca çıkar) */
+  void hatirlat(String t){ if(v==null||!ekran||sohbette||pufta) return; Ses.cal("ding"); if(kip.equals("serbest")) gecici("zipla",1400,0); soyle(t,true); }
   void yap(Beyin.Cevap c){ if(c.is==null) return; if(c.is.equals("saat")) h.postDelayed(this::saat,250); else if(c.is.equals("uyku")) h.postDelayed(this::uyku,250); else if(c.is.equals("gizle")) h.postDelayed(()->gizle(true),900); }
   void uyku(){ if(v==null) ac(); if(v==null||kip.equals("uyku")) return; kipDegis("uyku",()->{ Ses.cal("ninni",.45f); h.postDelayed(()->{ if(kip.equals("uyku")) soyle("İyi geceler"+Beyin.lakap()+"! Tatlı rüyalar.",true); },500); h.postDelayed(()->{ if(kip.equals("uyku")&&ekran&&Goz.ben!=null) Goz.ben.gucAc(); },5200); }); }
   private long gucAn; void gucMenusu(){ if(gizli||sohbette||kip.equals("uyku")||v==null||SystemClock.uptimeMillis()-gucAn<1500) return; gucAn=SystemClock.uptimeMillis(); kipDegis("uyku",()->balonAc("İyi geceler"+Beyin.adli()+"!",2600)); h.postDelayed(kapanmadi,14000); }

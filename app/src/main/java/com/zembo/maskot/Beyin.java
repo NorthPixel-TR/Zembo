@@ -41,6 +41,7 @@ final class Beyin {
   /** Telefonda yanıtlanabiliyorsa yanıt, yoksa null */
   static Cevap yerel(Context c,String ham){
     String t=" "+ham.toLowerCase(TR).replaceAll("[?!.,’']"," ").replaceAll("\\s+"," ").trim()+" "; int uz=t.trim().split(" ").length;
+    if(uz<=16){ String ht=Hatir.yanit(c,ham); if(ht!=null) return new Cevap(ht,null); }
     if(uz<=6&&var(t," (saat|sat) (kaç|kac|ne)| saati (söyle|göster|soyle|goster)| kaç saat| saat $")&&!var(t,"kaç saat (sür|uyu|var|kal)")) return new Cevap(saatSoz(),"saat");
     if(uz<=6&&var(t," (bugün|bugun) (günlerden|gunlerden|ayın|ayin|hangi|ne günü)| (hangi gün|günlerden ne|tarih ne|ayın kaçı|ayin kaci) ")){ java.text.SimpleDateFormat f=new java.text.SimpleDateFormat("d MMMM EEEE",TR); f.setTimeZone(TZ); return new Cevap("Bugün "+f.format(new Date())+"!",null); }
     if(uz<=6&&var(t," (fıkra|fikra|espri|şaka yap|saka yap|güldür|guldur)")&&!var(t,"sen(in)? |anlatayım|anlatim")) return new Cevap(fikra(),"gul");

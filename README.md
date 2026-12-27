@@ -9,6 +9,7 @@ Android ekranında gezen, konuşan piksel maskot.
 - Video açılınca kanepe ve patlamış mısır, oyun açılınca televizyon ve konsol gelir.
 - "Uyku vakti"nde yatağına girer, telefon açılınca uyanır.
 - Sevdiğin şeyleri telefondaki not defterine yazar.
+- "10 dakika sonra haber ver", "yarın 8'de ödevi hatırlat" deyince vakti gelince söyler ve bildirim gönderir (hatırlatmalar yalnızca telefonda durur).
 
 Resimler `cizim/kareler.py`, sesler `cizim/sesler.py` ile üretildi.
 
