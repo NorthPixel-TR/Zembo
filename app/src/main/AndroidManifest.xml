@@ -18,6 +18,7 @@
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
     <activity android:name=".Sohbet" android:exported="false" android:theme="@style/Saydam" android:launchMode="singleTask" android:taskAffinity="com.zembo.sohbet" android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize|stateHidden" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"/>
+    <activity android:name=".Tam" android:exported="false" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize|stateHidden" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"/>
     <service android:name=".Zembo" android:exported="false" android:foregroundServiceType="specialUse">
       <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Ekranda gezen maskot"/>
     </service>

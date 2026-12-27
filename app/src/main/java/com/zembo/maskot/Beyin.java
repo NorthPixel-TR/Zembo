@@ -62,18 +62,18 @@ final class Beyin {
     return e; }
 
   /** Yanıtı arka planda alır, ana iş parçacığında verir. Çocuğun yazdığı ve defterdeki notlar sunucuya gider; kaydedilmez. */
-  static void sor(Context c,String t,Son son){ Cevap y=yerel(c,t); if(y!=null){ Ayar.ekle("u",t); Ayar.ekle("z",y.soz); son.gel(y); return; }
-    List<String[]> g=Ayar.sohbet(); Ayar.ekle("u",t); final String ad=Ayar.ad(); final List<String> d=Ayar.defter();
+  static void sor(Context c,String t,Son son){ Cevap y=yerel(c,t); final String kid=y!=null&&y.soz.startsWith("Puf! Defterimi")?Ayar.simdi():Ayar.hazir(); if(y!=null){ if(!kid.isEmpty()){ Ayar.ekle(kid,"u",t); Ayar.ekle(kid,"z",y.soz); } son.gel(y); return; }
+    List<String[]> g=Ayar.sohbet(kid); Ayar.ekle(kid,"u",t); final String ad=Ayar.ad(); final List<String> d=Ayar.defter();
     new Thread(()->{ String soz; boolean kayit=true;
-      try{ JSONArray h=new JSONArray(); for(String[] x:g.subList(Math.max(0,g.size()-10),g.size())) if(!x[0].equals("m")&&!x[0].equals("c")) h.put(new JSONObject().put("role",x[0].equals("u")?"user":"assistant").put("content",x[1])); h.put(new JSONObject().put("role","user").put("content",t));
-        JSONObject b=new JSONObject().put("ad",ad).put("lakap",BuildConfig.LAKAP).put("bellek",new JSONArray(d)).put("h",h);
+      try{ JSONArray h=new JSONArray(); for(String[] x:g.subList(Math.max(0,g.size()-10),g.size())) if(x[0].equals("u")||x[0].equals("z")) h.put(new JSONObject().put("role",x[0].equals("u")?"user":"assistant").put("content",x[1])); h.put(new JSONObject().put("role","user").put("content",t));
+        JSONObject b=new JSONObject().put("ad",ad).put("lakap",BuildConfig.LAKAP).put("tam",c instanceof Tam?1:0).put("bellek",new JSONArray(d)).put("h",h);
         HttpURLConnection k=(HttpURLConnection)new URL(BuildConfig.BEYIN).openConnection(); k.setConnectTimeout(9000); k.setReadTimeout(30000); k.setRequestMethod("POST"); k.setDoOutput(true); k.setRequestProperty("content-type","application/json"); try(OutputStream o=k.getOutputStream()){ o.write(b.toString().getBytes(StandardCharsets.UTF_8)); }
-        int s=k.getResponseCode(); if(s==429){ soz="Bugün çok konuştuk, çenem yoruldu! Yarın yine sohbet ederiz. Ama fıkra ve saat hâlâ bende."; kayit=false; }
+        int s=k.getResponseCode(); if(s==429){ Ayar.kalan(0); soz="Bugün çok konuştuk, çenem yoruldu! Yarın yine sohbet ederiz. Ama fıkra ve saat hâlâ bende."; kayit=false; }
         else if(s!=200) throw new IOException("http "+s);
-        else { ByteArrayOutputStream o=new ByteArrayOutputStream(); try(InputStream i=k.getInputStream()){ byte[] q=new byte[4096]; int n; while((n=i.read(q))>0) o.write(q,0,n); } soz=new JSONObject(new String(o.toByteArray(),StandardCharsets.UTF_8)).getString("y"); }
+        else { ByteArrayOutputStream o=new ByteArrayOutputStream(); try(InputStream i=k.getInputStream()){ byte[] q=new byte[4096]; int n; while((n=i.read(q))>0) o.write(q,0,n); } JSONObject c2=new JSONObject(new String(o.toByteArray(),StandardCharsets.UTF_8)); soz=c2.getString("y"); if(c2.has("kalan")) Ayar.kalan(c2.getInt("kalan")); }
       }catch(UnknownHostException|ConnectException e){ soz="İnternet yok galiba, aklım bulutlarda kaldı! Saat ve fıkra sorabilirsin."; kayit=false; }
       catch(Exception e){ soz="Kafam biraz dumanlandı. Bir daha söyler misin?"; kayit=false; }
       Matcher m=Pattern.compile("\\[\\s*HATIRLA\\s*:?\\s*([^\\]]+)\\]").matcher(soz); while(m.find()) Ayar.hatirla(m.group(1)); soz=m.replaceAll("").trim(); if(soz.isEmpty()) soz="Bunu defterime yazdım!";
-      final String S=soz; final boolean K=kayit; new Handler(Looper.getMainLooper()).post(()->{ if(K) Ayar.ekle("z",S); son.gel(new Cevap(S,null)); });
+      final String S=soz; final boolean K=kayit; new Handler(Looper.getMainLooper()).post(()->{ Ayar.ekle(kid,K?"z":"h",S); son.gel(new Cevap(S,null)); });
     }).start(); }
 }
