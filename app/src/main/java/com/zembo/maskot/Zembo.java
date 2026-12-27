@@ -46,7 +46,7 @@ public class Zembo extends Service {
     switch(anim){ case "dur": if(kare==3||z.nextInt(6)>0){ kare=kare==0?1:0; s=620; } else { kare=3; s=130; } break;
       case "sinema": case "sinemag": { int i=adim%SIN.length; kare=SIN[i]; s=SMS[i]; if(kare==1&&z.nextInt(3)==0) Ses.cal("citir",.22f); break; }
       case "konsol": kare=adim%4; s=280; break; case "uyu": kare=adim%4; s=800; if(kare==1&&adim<34&&adim%8==1) Ses.cal("horla",.3f); break;
-      case "yuru": case "yurul": kare=adim%4; s=150; break; case "konus": kare=z.nextInt(4); s=190; break; case "gul": case "kahkaha": case "kahkahag": kare=adim%2; s=130; break; case "zipla": case "zafer": kare=adim%2; s=230; break; case "tut": kare=adim%2; s=170; break; case "esne": kare=adim<2?0:1+adim%2; s=430; break;
+      case "yuru": case "yurul": kare=yolK%8; s=33; break; case "konus": kare=z.nextInt(4); s=190; break; case "gul": case "kahkaha": case "kahkahag": kare=adim%2; s=130; break; case "zipla": case "zafer": kare=adim%2; s=230; break; case "tut": kare=adim%2; s=170; break; case "esne": kare=adim<2?0:1+adim%2; s=430; break;
       default: kare=adim%v.s.k.length; s=330; }
     v.kare(kare); h.postDelayed(this,s); } };
   private void dongu(){ h.removeCallbacks(tik); h.postDelayed(tik,120); }
@@ -55,10 +55,11 @@ public class Zembo extends Service {
   /** a hareketini ms boyunca oynatır, sonra kipin kendi haline döner */
   private void gecici(String a,long ms,int yok){ dur(); oynat(a); don=()->{ don=null; oynat(taban()); planla(); }; h.postDelayed(don,ms); }
   private void dur(){ if(don!=null){ h.removeCallbacks(don); don=null; } h.removeCallbacks(yuru); h.removeCallbacks(plan); }
-  private int hedef; private final Runnable yuru=new Runnable(){ long son; public void run(){ if(v==null||!ekran||sohbette||!kip.equals("serbest")){ son=0; return; } long t=SystemClock.uptimeMillis(); float g=son==0||t-son>200?33:t-son; son=t; int d=Math.max(1,Math.round(getResources().getDisplayMetrics().density*.052f*g)); if(Math.abs(hedef-ax)<=d){ ax=hedef; yer(); son=0; oynat("dur"); planla(); return; } ax+=hedef>ax?d:-d; yer(); h.postDelayed(this,30); } };
-  private void yurut(int x){ int yari=40*v.o; hedef=Math.max(yari,Math.min(W-yari,x)); if(Math.abs(hedef-ax)<8*v.o){ planla(); return; } oynat(hedef>ax?"yuru":"yurul"); h.post(yuru); }
+  /** Yürüyüş karesi zamana değil gidilen yola bağlı: bir turda (8 kare) gövde TUR piksel ilerler, basan ayak yerde kaymaz */
+  private static final float TUR=4*6.4f*1.35f; private int yolK; private float yol; private int hedef; private final Runnable yuru=new Runnable(){ long son; public void run(){ if(v==null||!ekran||sohbette||!kip.equals("serbest")){ son=0; return; } long t=SystemClock.uptimeMillis(); float g=son==0||t-son>200?33:t-son; son=t; int d=Math.max(1,Math.round(getResources().getDisplayMetrics().density*.052f*g)); if(Math.abs(hedef-ax)<=d){ ax=hedef; yer(); son=0; oynat("dur"); planla(); return; } ax+=hedef>ax?d:-d; yol+=d; yolK=(int)(yol*8/(TUR*v.o)); yer(); h.postDelayed(this,30); } };
+  private void yurut(int x){ int yari=40*v.o; hedef=Math.max(yari,Math.min(W-yari,x)); if(Math.abs(hedef-ax)<8*v.o){ planla(); return; } yol=0; yolK=0; oynat(hedef>ax?"yuru":"yurul"); h.post(yuru); }
   private long sonLaf=SystemClock.uptimeMillis();
-  private void mektupBak(){ Mektup.bak(false,l->{ if(v==null||!ekran||sohbette){ return; } Ses.cal("ding"); if(kip.equals("serbest")) gecici("zipla",1400,0); soyle("Claude'dan mektup geldi! Bana dokun, oku.",true); }); }
+  private void mektupBak(){ if(Claude.bekler()==0) return; Claude.bak(90000L,l->{ if(l.isEmpty()||v==null||!ekran||sohbette) return; Ses.cal("ding"); if(kip.equals("serbest")) gecici("zipla",1400,0); soyle("Claude cevap yazdı! Bana dokun, oku.",true); }); }
   private final Runnable plan=new Runnable(){ public void run(){ mektupBak(); if(v==null||!ekran||sohbette||gizli||balon!=null||pufta){ planla(); return; }
     if(kip.equals("serbest")){ int q=z.nextInt(100); long t=SystemClock.uptimeMillis(); if(t-sonLaf>(11+z.nextInt(8))*60000L){ sonLaf=t; soyle(laf(),false); } else if(q<58) yurut(ax+(z.nextBoolean()?1:-1)*(W*(15+z.nextInt(38))/100)); else if(q<72) gecici("dusun",2400,0); else if(q<82) gecici("zipla",1380,0); else if(q<91) gecici("selam",1900,0); else { Ses.cal("esne",.25f); gecici("esne",2300,0); } }
     else if(kip.equals("sinema")){ if(z.nextInt(3)==0){ gozluk=!gozluk; oynat(taban()); planla(); } else gul(); }
@@ -97,7 +98,7 @@ public class Zembo extends Service {
   private void dugmeAc(){ int s=Math.max(2,Math.round(getResources().getDisplayMetrics().density*50/33)),b=33*s,x=basX(),y=basY()-b-2*v.o; if(y<0) y=Math.min(H-b,lp.y+lp.height); String[] ad={"dyaz","dkonus"};
     for(int i=0;i<2;i++){ final boolean ses=i==1; SahneView d=new SahneView(this,ad[i],s); d.setContentDescription(ses?"Zembo ile konuş":"Zembo'ya yaz"); WindowManager.LayoutParams p=pencere(d.en(),d.boy(),true); int sol=Math.max(4,Math.min(W-2*b-3*s-4,x-b-s)); p.x=sol+i*(b+3*s); p.y=y; d.setOnClickListener(q->{ dugmeKapat(); Ses.cal("dokun"); sohbet(ses); }); if(koy(d,p)) dugme.add(d); } h.postDelayed(dugmeBitti,4500); }
   private final Runnable dugmeBitti=this::dugmeKapat; private void dugmeKapat(){ h.removeCallbacks(dugmeBitti); for(View d:dugme) sil(d); dugme.clear(); }
-  private void sohbet(boolean ses){ startActivity(new Intent(this,Sohbet.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("ses",ses)); }
+  private void sohbet(boolean ses){ if(Claude.yeni()){ startActivity(new Intent(this,Tam.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("claude",true)); return; } startActivity(new Intent(this,Sohbet.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("ses",ses)); }
   /** Sohbet penceresi açıkken Zembo orada durur, ekrandaki saklanır. */
   void sohbette(){ boolean a=Sohbet.acik||Ana.acik; if(sohbette==a) return; sohbette=a; if(v==null) return; balonKapat(); dugmeKapat(); v.setVisibility(a?View.GONE:View.VISIBLE); if(!a){ oynat(taban()); planla(); } else dur(); }
   void gizle(boolean g){ gizli=g; if(g){ dur(); balonKapat(); dugmeKapat(); sil(v); v=null; Ses.sus(); if(Goz.ben!=null) Goz.ben.izle(null); } else { kip="serbest"; anim="dur"; ac(); if(v!=null){ v.setVisibility(View.INVISIBLE); bulut(ax,ay-45*v.o,90*v.o,()->{ if(v!=null&&!sohbette) v.setVisibility(View.VISIBLE); }); } } bildir(); }

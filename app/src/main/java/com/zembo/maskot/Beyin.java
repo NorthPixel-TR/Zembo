@@ -45,7 +45,7 @@ final class Beyin {
     if(uz<=6&&var(t," (bugün|bugun) (günlerden|gunlerden|ayın|ayin|hangi|ne günü)| (hangi gün|günlerden ne|tarih ne|ayın kaçı|ayin kaci) ")){ java.text.SimpleDateFormat f=new java.text.SimpleDateFormat("d MMMM EEEE",TR); f.setTimeZone(TZ); return new Cevap("Bugün "+f.format(new Date())+"!",null); }
     if(uz<=6&&var(t," (fıkra|fikra|espri|şaka yap|saka yap|güldür|guldur)")&&!var(t,"sen(in)? |anlatayım|anlatim")) return new Cevap(fikra(),"gul");
     if(uz<=5&&var(t," (her ?şeyi|hepsini|beni|bildiklerini) unut | (hafızanı|hafizani|belleğini|bellegini|defterini) sil ")){ Ayar.hepsiniUnut(); return new Cevap("Puf! Defterimi sildim, hepsini unuttum. Yeniden tanışalım mı?",null); }
-    if(uz<=5&&var(t," claude.{0,3} (mektup|yaz|mesaj)")) return new Cevap("Tamam! Mektubunu yaz, ben Claude'a götüreyim.","mektup");
+    if(uz<=5&&var(t," claude.{0,4} (mektup|yaz|mesaj|aç|ac|konuş|konus|sor|bağla|bagla|çağır|cagir)")) return new Cevap("Tamam, seni Claude'a götürüyorum!","claude");
     if(uz<=5&&var(t," (uyku vakti|hadi uyu|git uyu|uyu artık|uyu artik|iyi geceler|yat uyu)|^ (uyu|yat) ")) return new Cevap("İyi geceler"+adli()+"! Tatlı rüyalar.","uyku");
     if(uz<=3&&var(t," (gizlen|saklan|kaybol|git başka)")) return new Cevap("Tamam, saklanıyorum. Bildirimden çağırırsın!","gizle");
     if(uz<=6&&var(t," shorts?.{0,14} (aç|ac|izle|gir|bak|açar|açsana|acsana|izleyelim|izlesek|izleyek|bakalım|girelim) ")) return new Cevap("Shorts açılıyor! Mısırımı kapıp geliyorum.","ac:shorts");
