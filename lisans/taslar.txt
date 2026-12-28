@@ -1,0 +1,6 @@
+cburnett (taşlar): Colin M.L. Burnett (https://en.wikipedia.org/wiki/User:Cburnett), GPLv2+
+Kaynak: https://github.com/lichess-org/lila (public/piece/cburnett). Dosyalar değiştirilmedi.
+GPL metni: https://www.gnu.org/licenses/gpl-2.0.txt (3. sürümü: stockfish/COPYING.txt)
+
+staunty (taşlar): sadsnake1, CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Şah ve vezir Kadraj için aynı biçimde yeniden çizildi; bu çizimler de aynı lisanstadır.
+İki takım da SVG'den 192 piksellik WebP resimlere çevrildi.

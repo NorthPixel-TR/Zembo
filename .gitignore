@@ -6,3 +6,5 @@ gizli.properties
 *.keystore
 *.apk
 !/Zembo.apk
+app/libs/
+app/src/main/jniLibs/

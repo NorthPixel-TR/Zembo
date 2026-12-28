@@ -4,7 +4,7 @@ def g=new Properties(); def gf=rootProject.file('gizli.properties'); if(gf.exist
 android{
   namespace 'com.zembo.maskot'
   compileSdk 34
-  defaultConfig{ applicationId 'com.zembo.maskot'; minSdk 26; targetSdk 34; versionCode 4; versionName '1.3'
+  defaultConfig{ applicationId 'com.zembo.maskot'; minSdk 26; targetSdk 34; versionCode 5; versionName '1.4'
     buildConfigField 'String','BEYIN','"'+(g.BEYIN?:'')+'"'
     buildConfigField 'String','AD','"'+(g.AD?:'')+'"'
     buildConfigField 'String','LAKAP','"'+(g.LAKAP?:'')+'"'
@@ -17,7 +17,8 @@ android{
   signingConfigs{ zembo{ if(g.ANAHTAR){ storeFile file(g.ANAHTAR); storePassword g.SIFRE; keyAlias 'zembo'; keyPassword g.SIFRE } } }
   buildTypes{ release{ minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'kurallar.pro'; signingConfig signingConfigs.zembo } }
   compileOptions{ sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+  packagingOptions{ jniLibs{ useLegacyPackaging true } }
   androidResources{ noCompress 'wav' }
   lint{ checkReleaseBuilds false; abortOnError false }
 }
-dependencies{ implementation 'com.google.mlkit:text-recognition:16.0.1' }
+dependencies{ implementation files('libs/sherpa-onnx-2.0.4.jar'); implementation 'com.google.mlkit:text-recognition:16.0.1' }
