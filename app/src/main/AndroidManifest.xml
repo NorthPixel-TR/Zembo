@@ -7,6 +7,9 @@
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
   <uses-permission android:name="android.permission.RECORD_AUDIO"/>
   <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+  <!-- Zembo kendi yeni sürümünü kurar -->
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"/>
   <!-- hatırlatmalar tam vaktinde çalsın -->
   <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
   <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
@@ -30,6 +33,7 @@
       <meta-data android:name="android.accessibilityservice" android:resource="@xml/goz"/>
     </service>
     <receiver android:name=".Hatir" android:exported="false"/>
+    <receiver android:name=".Guncel" android:exported="false"/>
     <receiver android:name=".Acilis" android:exported="true">
       <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/><action android:name="android.intent.action.QUICKBOOT_POWERON"/></intent-filter>
     </receiver>

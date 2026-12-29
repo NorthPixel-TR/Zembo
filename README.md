@@ -9,6 +9,8 @@ Android ekranında gezen, konuşan piksel maskot.
 - Video açılınca kanepe ve patlamış mısır, oyun açılınca televizyon ve konsol gelir.
 - Hangi uygulamanın açık olduğunu 10 saniyede bir yoklar; "Hangi oyundayım?" deyince söyler.
 - Sohbette satranç oynar: hamleyi gpt-oss (OpenAI'ın açık modeli) seçer, seviyesi oynayana göre ayarlanır. İki taş takımı var (önce Lichess'in Cburnett'i gelir, istenirse Staunty).
+- Kaleme basınca o anki ekranı görür ve ona göre yanıt verir; Among Us'ta gidilecek yolu söyler (`Goz.bir`). Ayarlar'dan kapatılır.
+- Kendini günceller (`Guncel.java`): yeni sürüm Wi-Fi'da iner, özeti tutarsa ekran kapanınca kurulur.
 - İlk açılışta kendini sürprizle tanıtır (`Ilk.java`). Sürpriz bozulmasın diye kurulum penceresinde "Kadraj yeni sürüm" adı ve kara simge görünür; ana ekrana Zembo adı ve simgesiyle gelir, telefonun uygulama ayarlarında kurulum adı kalır.
 - Kendi sesiyle konuşur. Ses telefonda üretilir, dosyası (138 MB) Wi-Fi'da bir kez iner.
 - Sohbetlerin adını konusuna göre kendi koyar.

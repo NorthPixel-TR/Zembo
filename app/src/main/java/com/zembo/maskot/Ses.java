@@ -14,7 +14,7 @@ final class Ses {
   static void cal(String ad){ cal(ad,.7f); }
   static void cal(String ad,float g){ if(!Ayar.ses()||sp==null) return; Integer i=N.get(ad); if(i!=null&&hazir.contains(i)) sp.play(i,g,g,1,0,1); }
   static boolean soyle(String t){ return Ayar.konus()&&oku(t); }
-  static boolean oku(String t){ sus(); return Konus.soyle(C,t)||yedek(t); }
+  static boolean oku(String t){ try{ if(tts!=null) tts.stop(); }catch(Exception e){} if(Konus.soyle(C,t)) return true; Konus.sus(); return yedek(t); }
   static boolean yedek(String t){ if(!okur||tts==null) return false; try{ return tts.speak(t.replaceAll("(?i)\\bshorts\\b","şorts").replace("Among Us","Amang As"),TextToSpeech.QUEUE_FLUSH,null,"z"+(++sira))==TextToSpeech.SUCCESS; }catch(Exception e){ return false; } }
   static boolean konusuyor(){ if(Konus.konusuyor()) return true; try{ return tts!=null&&tts.isSpeaking(); }catch(Exception e){ return false; } }
   static void sus(){ Konus.sus(); try{ if(tts!=null) tts.stop(); }catch(Exception e){} }

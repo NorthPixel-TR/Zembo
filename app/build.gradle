@@ -4,7 +4,7 @@ def g=new Properties(); def gf=rootProject.file('gizli.properties'); if(gf.exist
 android{
   namespace 'com.zembo.maskot'
   compileSdk 34
-  defaultConfig{ applicationId 'com.zembo.maskot'; minSdk 26; targetSdk 34; versionCode 8; versionName '1.7'
+  defaultConfig{ applicationId 'com.zembo.maskot'; minSdk 26; targetSdk 34; versionCode=project.hasProperty('no')?99:9; versionName=project.hasProperty('no')?'9.9':'1.8'
     buildConfigField 'String','BEYIN','"'+(g.BEYIN?:'')+'"'
     buildConfigField 'String','AD','"'+(g.AD?:'')+'"'
     buildConfigField 'String','LAKAP','"'+(g.LAKAP?:'')+'"'
