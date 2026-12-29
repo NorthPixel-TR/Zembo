@@ -3,7 +3,7 @@ import android.content.*; import org.json.*; import java.util.*;
 /** Ayarlar, Zembo'nun not defteri (bellek) ve sohbet geçmişi. Hepsi yalnızca bu telefonda durur. */
 final class Ayar {
   static SharedPreferences p;
-  static void kur(Context c){ p=c.getSharedPreferences("zembo",0); }
+  static void kur(Context c){ p=c.getSharedPreferences("zembo",0); /* 1.7: ses hızlandı, "yavaş telefon" kararı yeniden verilsin */ if(p.getInt("sesSur",0)<17) p.edit().putInt("sesSur",17).remove("sesYavas").apply(); }
   static String ad(){ return BuildConfig.AD; }
   static boolean ses(){ return p.getBoolean("ses",true); }
   static boolean konus(){ return p.getBoolean("konus",true); }
