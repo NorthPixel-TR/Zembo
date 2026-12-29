@@ -10,7 +10,7 @@ final class Ayar {
   static boolean acik(){ return p.getBoolean("acik",false); }
   /** Zembo hep küçük boy durur */
   static int boy(){ return 0; }
-  static String tas(){ return p.getString("satTas","staunty"); }
+  static String tas(){ return p.getString("satTas","cburnett"); }
   /** Listede durmayan sabit sohbetler */
   private static boolean sabit(String k){ return k.equals(Claude.KID)||k.equals(Satranc.KID); }
   static void yaz(String k,Object v){ SharedPreferences.Editor e=p.edit(); if(v instanceof Boolean)e.putBoolean(k,(Boolean)v); else if(v instanceof Integer)e.putInt(k,(Integer)v); else if(v instanceof Long)e.putLong(k,(Long)v); else e.putString(k,(String)v); e.apply(); }

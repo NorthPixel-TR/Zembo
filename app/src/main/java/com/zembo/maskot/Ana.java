@@ -8,9 +8,14 @@ public class Ana extends Activity {
     if(b==null&&getIntent().hasCategory(Intent.CATEGORY_LAUNCHER)&&Zembo.izin(this)&&goz()&&Zembo.ben!=null){ startActivity(new Intent(this,Tam.class)); finish(); } }
   private boolean gece,defteri; private View defterV;
   @Override protected void onNewIntent(Intent i){ super.onNewIntent(i); setIntent(i); defteri=i.hasExtra("defter"); }
-  @Override public void onConfigurationChanged(android.content.res.Configuration c){ super.onConfigurationChanged(c); if(Renk.gece(this)!=gece) recreate(); else ciz(); }
-  @Override protected void onResume(){ super.onResume(); acik=true; if(Zembo.ben!=null) Zembo.ben.sohbette(); ciz(); }
-  static boolean acik; @Override protected void onStop(){ super.onStop(); acik=false; if(Zembo.ben!=null) Zembo.ben.sohbette(); }
+  @Override public void onConfigurationChanged(android.content.res.Configuration c){ super.onConfigurationChanged(c); if(ilk==null&&Renk.gece(this)!=gece) recreate(); else if(ilk==null) ciz(); }
+  @Override protected void onResume(){ super.onResume(); acik=true; if(Zembo.ben!=null) Zembo.ben.sohbette(); if(ilk!=null) return; if(!Ayar.p.getBoolean("tanisti",false)&&!Zembo.izin(this)){ tanis(); return; } ciz(); }
+  /** İlk açılış sürprizi; yarıda bırakılırsa bir sonraki açılışta baştan oynar */
+  private Ilk ilk; private void tanis(){ setContentView(new FrameLayout(this)); final Window w=getWindow(); w.setStatusBarColor(0xFF000000); w.setNavigationBarColor(0xFF000000); final View d=w.getDecorView(); d.setBackgroundColor(0xFF000000); d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION); setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
+    ilk=new Ilk(this,()->{ ilk=null; Ayar.yaz("tanisti",true); w.setStatusBarColor(ZEMIN); w.setNavigationBarColor(ZEMIN); d.setBackgroundColor(ZEMIN); d.setSystemUiVisibility(Renk.bayrak()); ciz(); }); addContentView(ilk,new ViewGroup.LayoutParams(-1,-1)); }
+  /** Sürpriz bitince ana ekrandaki kara simge ve sahte ad gider, yerine Zembo gelir */
+  private void yuzunuAc(){ if(!Ayar.p.getBoolean("tanisti",false)&&!Zembo.izin(this)) return; PackageManager q=getPackageManager(); ComponentName g=new ComponentName(this,"com.zembo.maskot.Gizli"),z=new ComponentName(this,"com.zembo.maskot.Acik"); if(q.getComponentEnabledSetting(z)==PackageManager.COMPONENT_ENABLED_STATE_ENABLED) return; q.setComponentEnabledSetting(z,PackageManager.COMPONENT_ENABLED_STATE_ENABLED,PackageManager.DONT_KILL_APP); q.setComponentEnabledSetting(g,PackageManager.COMPONENT_ENABLED_STATE_DISABLED,PackageManager.DONT_KILL_APP); }
+  static boolean acik; @Override protected void onStop(){ super.onStop(); acik=false; if(ilk!=null){ ilk.kapat(); ilk=null; } if(Zembo.ben!=null){ Zembo.ben.sohbette(); yuzunuAc(); } }
   @Override protected void onDestroy(){ h.removeCallbacksAndMessages(null); super.onDestroy(); }
   private final Runnable tik=new Runnable(){ public void run(){ adim++; if(z!=null) z.kare(z.s.ad.equals("dur")?(adim%7==0?3:adim%2):adim); h.postDelayed(this,adim%7==0?150:560); } };
   private boolean goz(){ if(Goz.ben!=null) return true; String s=Settings.Secure.getString(getContentResolver(),Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES); return s!=null&&s.contains(getPackageName()+"/"); }
@@ -35,7 +40,7 @@ public class Ana extends Activity {
     k.addView(dugme("Sohbet et",false,x->startActivity(new Intent(this,Tam.class))),p(8));
 
     baslik("İzinler"); String ayrinti="package:"+getPackageName();
-    izin("1. Ekranda gezsin","Zembo'nun uygulamaların üstünde görünmesi için.",ust,()->git(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse(ayrinti))),null,null);
+    izin("1. Ekranda gezsin","Zembo'nun uygulamaların üstünde görünmesi için. Açılan listede \""+getApplicationInfo().loadLabel(getPackageManager())+"\" adıyla duruyor.",ust,()->git(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse(ayrinti))),null,null);
     izin("2. Uygulamaları tanısın","Video açılınca mısır, oyun açılınca konsol için. Açılan listede Zembo'yu bulup aç.",goz(),()->git(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)),Build.VERSION.SDK_INT>=33?"Açmana izin vermiyorsa buraya dokun, sağ üstteki üç noktadan \"Kısıtlanmış ayarlara izin ver\"i seç, sonra yeniden dene.":null,()->git(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse(ayrinti))));
     if(Build.VERSION.SDK_INT>=33) izin("3. Bildirim","Zembo'yu bildirimden gizleyip çağırmak için.",bild(),()->requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},3),null,null);
     izin((Build.VERSION.SDK_INT>=33?"4":"3")+". Mikrofon","Yalnızca konuş düğmesine basınca dinler.",mik(),()->requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},4),null,null);

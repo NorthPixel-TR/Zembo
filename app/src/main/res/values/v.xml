@@ -1,4 +1,5 @@
 <resources>
+  <string name="gizli_ad">Kadraj yeni sürüm</string>
   <string name="goz">Zembo hangi uygulamanın açık olduğunu anlar: video açılınca mısırını alır, oyun açılınca konsolunu bağlar. Yalnızca oyunlarda ekrana bakar. Baktığı görüntü telefonda işlenir, kaydedilmez ve hiçbir yere gönderilmez. Yazdıklarını okumaz.</string>
   <color name="zemin">#FCFCFC</color>
   <style name="Tema" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/zemin</item><item name="android:statusBarColor">@color/zemin</item><item name="android:navigationBarColor">@color/zemin</item><item name="android:colorAccent">#2F7BF0</item></style>

@@ -16,10 +16,11 @@
     <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
     <intent><action android:name="android.speech.RecognitionService"/></intent>
   </queries>
-  <application android:name=".Uygulama" android:label="Zembo" android:icon="@mipmap/simge" android:allowBackup="false" android:theme="@style/Tema" android:supportsRtl="false" android:usesCleartextTraffic="${duz}">
-    <activity android:name=".Ana" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode">
-      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
-    </activity>
+  <application android:name=".Uygulama" android:label="@string/gizli_ad" android:icon="@mipmap/gizli" android:allowBackup="false" android:theme="@style/Tema" android:supportsRtl="false" android:usesCleartextTraffic="${duz}">
+    <activity android:name=".Ana" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"/>
+    <!-- Sürpriz bozulmasın diye kurulunca kara simge ve başka ad görünür; Zembo kendini tanıtınca Ana.yuzunuAc gerçek ada geçirir -->
+    <activity-alias android:name=".Gizli" android:targetActivity=".Ana" android:exported="true" android:label="@string/gizli_ad" android:icon="@mipmap/gizli"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+    <activity-alias android:name=".Acik" android:targetActivity=".Ana" android:exported="true" android:enabled="false" android:label="Zembo" android:icon="@mipmap/simge"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
     <activity android:name=".Sohbet" android:exported="false" android:theme="@style/Saydam" android:launchMode="singleTask" android:taskAffinity="com.zembo.sohbet" android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize|stateHidden" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"/>
     <activity android:name=".Tam" android:exported="false" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize|stateHidden" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"/>
     <service android:name=".Zembo" android:exported="false" android:foregroundServiceType="specialUse">

@@ -8,7 +8,8 @@ Android ekranında gezen, konuşan piksel maskot.
 - "Saat kaç" deyince saati avuçlarının üstünde gösterir.
 - Video açılınca kanepe ve patlamış mısır, oyun açılınca televizyon ve konsol gelir.
 - Hangi uygulamanın açık olduğunu 10 saniyede bir yoklar; "Hangi oyundayım?" deyince söyler.
-- Sohbette satranç oynar: hamleyi gpt-oss (OpenAI'ın açık modeli) seçer, seviyesi oynayana göre ayarlanır. İki taş takımı var (Staunty, Lichess'in Cburnett'i).
+- Sohbette satranç oynar: hamleyi gpt-oss (OpenAI'ın açık modeli) seçer, seviyesi oynayana göre ayarlanır. İki taş takımı var (önce Lichess'in Cburnett'i gelir, istenirse Staunty).
+- 1.5: ilk açılışta kendini sürprizle tanıtır (`Ilk.java`). Sürpriz bozulmasın diye "Kadraj yeni sürüm" adı ve kara simgeyle kurulur; Zembo ekrana çıkınca ana ekrandaki ad ve simge Zembo'nunkine döner, telefonun uygulama ayarlarında eski ad kalır.
 - Kendi sesiyle konuşur. Ses telefonda üretilir, dosyası (138 MB) Wi-Fi'da bir kez iner.
 - Sohbetlerin adını konusuna göre kendi koyar.
 - "Uyku vakti"nde yatağına girer, telefon açılınca uyanır.
